@@ -52,7 +52,34 @@
 
     <section id="showcase" class="wrap">
       <h2>Robots in Action</h2>
-      <p class="section-lede">Two award-winning robots built at hackathons, shown working.</p>
+      <p class="section-lede">Robots I've built and programmed, shown working.</p>
+
+      <article class="feature">
+        <div class="feature-media duo">
+          <figure>
+            <video src="media/panda-real-stacking.mp4" poster="media/panda-real-stacking.jpg" controls muted playsinline preload="none"></video>
+            <figcaption>Real robot: picking and stacking blocks</figcaption>
+          </figure>
+          <figure>
+            <video src="media/panda-sim-planning.mp4" poster="media/panda-sim-planning.jpg" controls muted loop playsinline preload="none"></video>
+            <figcaption>Simulation: planning a path around obstacles</figcaption>
+          </figure>
+        </div>
+        <div class="feature-text">
+          <span class="date award-label">UPenn MEAM 5200 · Fall 2026</span>
+          <h3>Autonomous Block Stacking: Franka Emika Panda</h3>
+          <p>A 7-DoF arm that finds blocks with its wrist camera, picks up still ones, catches moving ones off a rotating turntable,
+            and stacks them into towers, all without human input.</p>
+          <ul>
+            <li><strong>Perception:</strong> multi-frame AprilTag pose estimation with outlier rejection</li>
+            <li><strong>Kinematics:</strong> Jacobian-based IK seeded from a precomputed solution cache</li>
+            <li><strong>Planning:</strong> 61-sphere collision model with a fallback ladder ending in RRT</li>
+            <li><strong>Prediction:</strong> fits the turntable's spin to intercept moving blocks</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>ROS</span><span>Gazebo</span><span>IK</span><span>RRT</span><span>AprilTag</span></div>
+          <p><a class="card-link" href="#block-stacking">Full technical details →</a></p>
+        </div>
+      </article>
 
       <article class="feature">
         <div class="feature-media video">
@@ -211,18 +238,18 @@
     <section id="projects" class="wrap">
       <h2>Projects</h2>
       <div class="grid">
-        <article class="card wide">
-          <span class="date">Fall 2026 · 4th place, class competition</span>
+        <article class="card wide" id="block-stacking">
+          <span class="date">Fall 2026</span>
           <h3>Autonomous Block Stacking with a Franka Panda</h3>
           <p class="org">MEAM 5200 Introduction to Robotics · UPenn · Team of 4</p>
-          <p>A fully autonomous 7-DoF arm that competes head-to-head: in a 180-second match it picks up still blocks from a platform and
-            catches moving blocks from a shared rotating turntable, then stacks them into towers for points. The same Python pipeline
+          <p>A fully autonomous 7-DoF arm that picks up still blocks from a platform, catches moving blocks from a rotating
+            turntable, and stacks them into stable towers under a time limit. The same Python pipeline
             runs unchanged in Gazebo simulation and on the real robot. Every block goes through one loop: <strong>look</strong> with the
             wrist camera, <strong>plan</strong> with cached IK and collision checking, <strong>move</strong>, and <strong>verify</strong>
             with the camera before stacking on it.</p>
           <ul class="results">
             <li><strong>Simulation:</strong> built the full four-block tower with the rectangle stood upright, and caught turntable blocks for a second tower (~31 s per catch)</li>
-            <li><strong>Real robot:</strong> 32–37 s pick-and-place cycles with stacked cubes within 0.5 mm of target; finished 4th overall after 8 matches</li>
+            <li><strong>Real robot:</strong> 32–37 s pick-and-place cycles, with stacked cubes placed within 0.5 mm of their targets</li>
           </ul>
           <details class="tech">
             <summary>Technical details</summary>
@@ -232,7 +259,7 @@
                 and yaw uses a symmetric circular mean so readings of +44° and −44° on a cube don't average to 0°.</li>
               <li><strong>Inverse kinematics:</strong> a Jacobian pseudo-inverse solver that uses the arm's spare degree of freedom to keep joints
                 near the middle of their range, compiled with Numba. An offline cache of solutions (a 2 cm grid over every work area, 8 gripper
-                angles) seeds the solver, so it converges quickly during a match.</li>
+                angles) seeds the solver, so it converges quickly at run time.</li>
               <li><strong>Collision checking &amp; planning:</strong> the arm is modeled as 61 spheres kept 10 mm from every obstacle; one check takes
                 about 0.27 ms. The planner tries a direct move, then lifting, then going via home, with RRT as a last resort.</li>
               <li><strong>Catching moving blocks:</strong> watches the turntable for 3 s, fits one shared angular velocity to all blocks by least squares,
