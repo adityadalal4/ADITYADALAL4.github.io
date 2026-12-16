@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4D Human Motion from 2D · Aditya Dalal</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .viewer-wrap { padding-top: 32px; padding-bottom: 48px; }
+    .viewer {
+      position: relative; height: min(70vh, 640px); margin-top: 20px;
+      background: radial-gradient(ellipse at center, var(--surface) 0%, var(--bg) 75%);
+      border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    }
+    .viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    .viewer canvas:active { cursor: grabbing; }
+    .status {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      color: var(--muted); font-size: 15px; pointer-events: none;
+    }
+    .hint { position: absolute; right: 14px; top: 12px; font-size: 12px; color: var(--muted); }
+    .controls { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+    .controls button { min-width: 84px; cursor: pointer; font: inherit; }
+    .controls input[type=range] { flex: 1; accent-color: var(--accent); }
+    .frame { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; min-width: 64px; text-align: right; }
+    .back { font-size: 14px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap viewer-wrap">
+    <a class="back" href="../#projects">← Back to projects</a>
+    <p class="eyebrow" style="margin-top:20px">Interactive demo</p>
+    <h2 style="margin:6px 0 8px">4D Human Motion from 2D</h2>
+    <p class="org" style="max-width:720px">
+      A textured 3D human reconstructed frame by frame from ordinary 2D video, using YOLO person detection,
+      ECON reconstruction and a custom texture-coloring algorithm. Press play to watch the motion, and drag to look around it.
+    </p>
+
+    <div class="viewer" id="viewer">
+      <div class="status" id="status">Loading 3D sequence…</div>
+      <span class="hint">Drag to rotate · scroll to zoom</span>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="play" disabled>Play</button>
+      <input type="range" id="slider" min="0" max="0" value="0" disabled aria-label="Frame">
+      <span class="frame" id="frame">–</span>
+    </div>
+    <p class="org" style="font-size:13px;margin-top:18px">
+      Meshes are simplified to about 12,500 triangles per frame so the demo loads quickly in a browser.
+    </p>
+  </main>
+
+  <script type="importmap">
+    { "imports": { "three": "../vendor/three.module.min.js" } }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from '../vendor/OrbitControls.js';
+
+    const el = document.getElementById('viewer');
+    const statusEl = document.getElementById('status');
+    const playBtn = document.getElementById('play');
+    const slider = document.getElementById('slider');
+    const frameEl = document.getElementById('frame');
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    el.prepend(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 50);
+    camera.position.set(0, 0, 4.2);
+    scene.add(new THREE.AmbientLight(0xffffff, 2.2));
+    const key = new THREE.DirectionalLight(0xffffff, 1.1);
+    key.position.set(1, 2, 3);
+    scene.add(key);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    controls.minDistance = 1.5;
+    controls.maxDistance = 9;
+
+    function resize() {
+      const w = el.clientWidth, h = el.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize).observe(el);
+    resize();
+
+    // sRGB byte -> linear float lookup, so vertex colors match the source.
+    const toLinear = new Float32Array(256);
+    for (let i = 0; i < 256; i++) {
+      const c = i / 255;
+      toLinear[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+
+    // File layout: "SEQ1", u32 frameCount, 6×f32 bounds (min xyz, max xyz), then per frame:
+    // u32 vertexCount, u32 faceCount, u16×3 quantized positions, u8×3 colors (padded to even), u16×3 face indices.
+    function parse(buf) {
+      const dv = new DataView(buf);
+      const n = dv.getUint32(4, true);
+      const lo = [0, 1, 2].map(i => dv.getFloat32(8 + i * 4, true));
+      const hi = [0, 1, 2].map(i => dv.getFloat32(20 + i * 4, true));
+      const center = lo.map((l, i) => (l + hi[i]) / 2);
+      const scale = hi.map((h, i) => (h - lo[i]) / 65535);
+      let off = 32;
+      const geoms = [];
+      for (let f = 0; f < n; f++) {
+        const nv = dv.getUint32(off, true), nf = dv.getUint32(off + 4, true);
+        off += 8;
+        const q = new Uint16Array(buf.slice(off, off + nv * 6)); off += nv * 6;
+        const c = new Uint8Array(buf, off, nv * 3); off += nv * 3 + ((nv * 3) % 2);
+        const idx = new Uint16Array(buf.slice(off, off + nf * 6)); off += nf * 6;
+        const pos = new Float32Array(nv * 3), col = new Float32Array(nv * 3);
+        for (let v = 0; v < nv * 3; v++) {
+          const a = v % 3;
+          pos[v] = lo[a] + q[v] * scale[a] - center[a];
+          col[v] = toLinear[c[v]];
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+        g.setIndex(new THREE.BufferAttribute(idx, 1));
+        g.computeVertexNormals();
+        geoms.push(g);
+      }
+      return geoms;
+    }
+
+    const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(undefined, material);
+    scene.add(mesh);
+
+    let geoms = [], current = 0, playing = false, last = 0;
+    const FPS = 10;
+
+    function show(i) {
+      current = i;
+      mesh.geometry = geoms[i];
+      slider.value = i;
+      frameEl.textContent = `${i + 1} / ${geoms.length}`;
+    }
+    function setPlaying(p) {
+      playing = p;
+      playBtn.textContent = p ? 'Pause' : 'Play';
+    }
+
+    playBtn.onclick = () => setPlaying(!playing);
+    slider.oninput = () => { setPlaying(false); show(+slider.value); };
+
+    fetch('human-motion.bin')
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(buf => {
+        geoms = parse(buf);
+        slider.max = geoms.length - 1;
+        slider.disabled = playBtn.disabled = false;
+        statusEl.remove();
+        show(0);
+        setPlaying(true);
+      })
+      .catch(() => { statusEl.textContent = 'Could not load the 3D sequence.'; });
+
+    renderer.setAnimationLoop(t => {
+      if (playing && geoms.length && t - last > 1000 / FPS) {
+        last = t;
+        show((current + 1) % geoms.length);
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>

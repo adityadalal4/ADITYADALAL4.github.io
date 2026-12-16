@@ -100,3 +100,27 @@ footer { padding: 32px 24px 48px; color: var(--muted); font-size: 14px; border-t
   .item-head { flex-direction: column; gap: 2px; }
   .hero { padding-top: 56px; }
 }
+
+/* Card links, media and publications */
+.card-link { font-weight: 600; text-decoration: none; font-size: 15px; }
+.card-link:hover { text-decoration: underline; }
+.card > p:last-child { margin-top: 10px; }
+.card-media {
+  position: relative; display: block; margin: -20px -22px 14px; height: 220px;
+  border-radius: 12px 12px 0 0; overflow: hidden; background: #fbfaf8;
+  border-bottom: 1px solid var(--line);
+}
+.card-media img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }
+.card-media:hover img { transform: scale(1.04); }
+.media-badge {
+  position: absolute; left: 12px; bottom: 12px; background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+}
+.pub { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 20px 24px; }
+.pub p { margin: 0 0 6px; }
+.pub-title { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.pub-title a { color: var(--text); text-decoration: none; }
+.pub-title a:hover { color: var(--accent); }
+.pub-authors { color: var(--text); }
+.pub-venue { color: var(--muted); font-size: 14px; }
+.pub-summary { color: var(--muted); margin-top: 10px !important; }
