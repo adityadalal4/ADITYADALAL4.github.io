@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aditya Dalal · Robotics Engineer</title>
+  <meta name="description" content="Aditya Dalal: MSE Robotics student at the University of Pennsylvania. Manipulation, computer vision, medical and surgical robotics.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="logo">AD</a>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">Robotics · Computer Vision · Medical Robotics</p>
+      <h1>Aditya Dalal</h1>
+      <p class="lede">
+        MSE Robotics student at the <strong>University of Pennsylvania</strong>, previously Electrical Engineering
+        (Highest Honors) at <strong>Georgia Tech</strong>. I build robots that see and act, from 7-DoF manipulators
+        and surgical robots to computer vision systems on the factory floor at Johnson &amp; Johnson MedTech.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn" href="https://github.com/adityadalal4" target="_blank" rel="noopener">GitHub</a>
+        <!-- Add your links, for example:
+        <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:you@example.com">Email</a>
+        <a class="btn" href="resume.pdf" target="_blank">Resume (PDF)</a>
+        -->
+      </div>
+      <ul class="stats">
+        <li><span>&gt;$2.57M</span>projected yearly savings from a CV metrology prototype</li>
+        <li><span>IEEE</span>publication (ORSS 2024) and EMBS BHI finalist</li>
+        <li><span>3</span>project awards: MakeMIT, GT IEEE RoboTech, ECE 3011</li>
+      </ul>
+    </section>
+
+    <section id="experience" class="wrap">
+      <h2>Work Experience</h2>
+      <article class="item">
+        <div class="item-head">
+          <h3>Manufacturing Engineering Co-op</h3>
+          <span class="date">Spring &amp; Fall 2025</span>
+        </div>
+        <p class="org">Johnson &amp; Johnson MedTech · Cornelia, GA</p>
+        <ul>
+          <li>Prototyped a computer vision system for X-ray-based surgical needle metrology, projected to save
+            over $2.57M per year, with error smaller than the width of a human hair (edge detection, PCA for noise removal,
+            orientation detection, custom thickness measurement).</li>
+          <li>Piloted sound-based anomaly detection for predictive maintenance to raise machine uptime: spectrograms,
+            filtering, CV for landmark and part detection, packet streaming, an ESP32 prototype and a GUI machine dashboard.</li>
+        </ul>
+      </article>
+      <article class="item">
+        <div class="item-head">
+          <h3>Undergraduate Teaching Assistant, ECE 2031 Digital Design Lab</h3>
+          <span class="date">Spring &amp; Fall 2024</span>
+        </div>
+        <p class="org">Georgia Institute of Technology</p>
+        <ul>
+          <li>Supervised labs and practical assessments on state machines, digital design and oscilloscopes.</li>
+          <li>Guided students in using FPGAs to build their own computers running a custom assembly language.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="research" class="wrap">
+      <h2>Research</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="date">Fall 2025</span>
+          <h3>Medical Imaging &amp; Bioinformatics Lab</h3>
+          <p class="org">Undergrad Research Assistant · Georgia Tech</p>
+          <p>Assembled a CLIP-based multimodal LLM for understanding CT scans, with zero-shot segmentation for explainability.
+            Our team's paper was a <strong>finalist at the IEEE EMBS BHI competition</strong>.</p>
+        </article>
+        <article class="card">
+          <span class="date">Fall 2024</span>
+          <h3>RoboMed Lab</h3>
+          <p class="org">Undergrad Research Assistant · Georgia Tech</p>
+          <p>Worked on PID control of neurosurgical continuum robots. Built a hybrid random forest + SAM2 algorithm in MATLAB
+            and Python to segment the robot's end tool.</p>
+        </article>
+        <article class="card">
+          <span class="date">Fall 2023 – Spring 2024</span>
+          <h3>IVALab</h3>
+          <p class="org">ECE Opportunity Research Scholar · Georgia Tech</p>
+          <p>Automated testing with an OpenCV-based robot tracker that computes pose online.
+            <strong>Published</strong> a paper on a new benchmarking platform for navigation systems at IEEE ORSS 2024.</p>
+        </article>
+        <article class="card">
+          <span class="date">Spring 2024</span>
+          <h3>M.A.R.S. VIP (NASA, Delaware, GTRI)</h3>
+          <p class="org">Robotics Team Lead</p>
+          <p>Led the robotics sub-team proposing a bio-inspired jumping robot for planetary exploration. 3D-printed the
+            prototype, modeled the gains from low gravity and atmospheric density, and computed optimal trajectories.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="date">Fall 2026</span>
+          <h3>Dynamic &amp; Static Block Stacking</h3>
+          <p class="org">Franka Emika Panda · 7-DoF manipulation</p>
+          <p>Stacking a mix of cubes and cuboids, some still on a desk and some rotating on a turntable, in simulation and on hardware.</p>
+          <ul>
+            <li>Optimization-based and numerical IK with caching for fast solutions</li>
+            <li>RRT* for obstacle avoidance</li>
+            <li>AprilTag detection and calibration, payload shape detection, target identification</li>
+          </ul>
+          <div class="tags"><span>IK</span><span>RRT*</span><span>AprilTag</span><span>ROS</span></div>
+        </article>
+        <article class="card">
+          <span class="date">2026</span>
+          <h3>4D Human Motion from 2D</h3>
+          <p class="org">Computer vision · 3D reconstruction</p>
+          <ul>
+            <li>YOLO + ECON + a coloring algorithm to build textured 3D humans from 2D images</li>
+            <li>Under 15 GB of GPU memory, within ±10% of SAM-3D on target metrics</li>
+            <li>Designed CLIP-based metrics for shape consistency and semantic similarity to the input</li>
+          </ul>
+          <div class="tags"><span>YOLO</span><span>ECON</span><span>CLIP</span><span>PyTorch</span></div>
+        </article>
+        <article class="card">
+          <span class="date">Fall 2024 – present</span>
+          <h3>Autodoc Surgical Robot</h3>
+          <p class="org">GT CREATE-X Idea to Prototype · Dassault SolidWorks for Startups</p>
+          <ul>
+            <li>Designed a surgical manipulator with VLM and RL integration for scene interpretation and simplified tasks</li>
+            <li>Built the first prototype for under $500; led the team with a faculty advisor</li>
+          </ul>
+          <div class="tags"><span>VLM</span><span>RL</span><span>CAD</span><span>Startup</span></div>
+        </article>
+        <article class="card award">
+          <span class="date">Spring 2023 · 🏆 MakeMIT winner</span>
+          <h3>Smog Dog: Pollution-Tracking Robot</h3>
+          <p class="org">Endorsed by Viam Robotics</p>
+          <ul>
+            <li>Robot that finds polluters, with sensor fusion and SLAM on a Raspberry Pi via the Viam API</li>
+            <li>Reverse-engineered a PC fan into a wind sensor</li>
+            <li>Tracking pipeline in Python with MongoDB</li>
+          </ul>
+          <div class="tags"><span>SLAM</span><span>Sensor fusion</span><span>Raspberry Pi</span></div>
+        </article>
+        <article class="card award">
+          <span class="date">Spring 2023 · 🏆 GT IEEE RoboTech winner</span>
+          <h3>Pills Buddy: Medicine-Dispensing Robot</h3>
+          <p class="org">Elderly care robotics</p>
+          <ul>
+            <li>CAD for the pill-dispensing mechanism</li>
+            <li>OpenCV algorithm to find the target patient</li>
+          </ul>
+          <div class="tags"><span>OpenCV</span><span>CAD</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="wrap">
+      <h2>Education</h2>
+      <article class="item">
+        <div class="item-head">
+          <h3>MSE in Robotics, University of Pennsylvania</h3>
+          <span class="date">Fall 2026 – present</span>
+        </div>
+        <p class="org">Philadelphia, PA</p>
+        <ul>
+          <li><strong>Coursework:</strong> Computer Vision &amp; Computational Photography, Intro to Robotics (7-DoF manipulator), Machine Learning</li>
+          <li><strong>Advisors / PIs:</strong> Dr. Cynthia Sung (soft robotics), Dr. Michelle Johnson (rehabilitation robotics, medical technology)</li>
+        </ul>
+      </article>
+      <article class="item">
+        <div class="item-head">
+          <h3>BS in Electrical Engineering, Georgia Institute of Technology</h3>
+          <span class="date">Fall 2022 – Spring 2026</span>
+        </div>
+        <p class="org">Atlanta, GA · GPA 3.64 · Highest Honors</p>
+        <ul>
+          <li><strong>Threads:</strong> Robotics &amp; Automation; Signal Processing &amp; ML</li>
+          <li><strong>Minors:</strong> Applications of ML; Collaborative Social Innovation</li>
+          <li><strong>Honors:</strong> Dean's List (2022–2026), Faculty Honors</li>
+        </ul>
+      </article>
+
+      <h3 class="sub">Awards</h3>
+      <ul class="awards">
+        <li><strong>ECE 3011 Best Project Award</strong>: <em>Fractional Tunes</em>, a record player that teaches fractions to 5th graders <span class="date">Fall 2024</span></li>
+        <li><strong>Student Challenge Using Differential Equations Modelling, Merit Award</strong>: modeling anti-predatory phenotypes <span class="date">Fall 2022</span></li>
+        <li><strong>MakeMIT</strong> award winner (Smog Dog) and <strong>GT IEEE RoboTech</strong> award winner (Pills Buddy) <span class="date">Spring 2023</span></li>
+      </ul>
+    </section>
+
+    <section id="skills" class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h4>Robotics</h4><p>ROS 2, SLAM, MuJoCo, Isaac Sim, Gazebo, RViz, rapid prototyping (CAD, laser cutting, PCB fabrication)</p></div>
+        <div><h4>Software</h4><p>Python (PyTorch, TensorFlow, OpenCV, Pandas), C, C++, Java, MATLAB</p></div>
+        <div><h4>Hardware</h4><p>Digital design, VHDL, Verilog, MIPS, embedded systems (Raspberry Pi, Jetson, STM32, ESP32)</p></div>
+        <div><h4>Leadership</h4><p>Team lead on Autodoc and M.A.R.S.; teaching assistant; ownership and continuous learning</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>© 2026 Aditya Dalal · <a href="https://github.com/adityadalal4">github.com/adityadalal4</a></p>
+  </footer>
+</body>
+</html>
