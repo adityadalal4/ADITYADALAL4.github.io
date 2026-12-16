@@ -12,6 +12,7 @@
     <div class="wrap nav-inner">
       <a href="#top" class="logo">AD</a>
       <nav>
+        <a href="#showcase">Robots</a>
         <a href="#experience">Experience</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
@@ -22,18 +23,19 @@
     </div>
   </header>
 
-  <main id="top">
+    <main id="top">
     <section class="hero wrap">
       <p class="eyebrow">Robotics · Computer Vision · Medical Robotics</p>
       <h1>Aditya Dalal</h1>
       <p class="lede">
-        I'm a robotics graduate student at the <strong>University of Pennsylvania</strong> (MSE in Robotics) and
-        a <strong>Georgia Tech</strong> Electrical Engineering graduate with Highest Honors. I build robots that perceive
-        and act in the real world: 7-DoF manipulators, low-cost surgical robots, and computer vision inspection systems
-        for medical device manufacturing at Johnson &amp; Johnson MedTech.
+        I'm a robotics graduate student at the <strong>University of Pennsylvania</strong> and an Electrical Engineering
+        graduate of <strong>Georgia Tech</strong> (Highest Honors). I build robots that see, decide and act, with
+        experience spanning 7-DoF manipulation, SLAM and navigation, surgical robotics, and computer vision for
+        medical device manufacturing at Johnson &amp; Johnson MedTech.
       </p>
       <div class="cta">
-        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn primary" href="#showcase">See my robots</a>
+        <a class="btn" href="#projects">Projects</a>
         <a class="btn" href="https://github.com/adityadalal4" target="_blank" rel="noopener">GitHub</a>
         <!-- Add your links, for example:
         <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn</a>
@@ -43,9 +45,54 @@
       </div>
       <ul class="stats">
         <li><span>&gt;$2.57M</span>projected annual savings from my X-ray needle-inspection prototype</li>
-        <li><span>IEEE</span>Paper <a href="https://doi.org/10.1109/ORSS62274.2024.10697954" target="_blank" rel="noopener">published at ORSS 2024</a>; finalist at EMBS BHI</li>
+        <li><span>IEEE</span>paper <a href="https://doi.org/10.1109/ORSS62274.2024.10697954" target="_blank" rel="noopener">published at ORSS 2024</a>; finalist at EMBS BHI</li>
         <li><span>3</span>project awards: MakeMIT, GT IEEE RoboTech and ECE 3011 Best Project</li>
       </ul>
+    </section>
+
+    <section id="showcase" class="wrap">
+      <h2>Robots in Action</h2>
+      <p class="section-lede">Two award-winning robots built at hackathons, shown working.</p>
+
+      <article class="feature">
+        <div class="feature-media video">
+          <iframe src="https://www.youtube-nocookie.com/embed/kDwJEyjnTAw" title="Pills Buddy medicine-dispensing robot demo"
+            loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="feature-text">
+          <span class="date award-label">🏆 Winner, GT IEEE RoboTech · Spring 2023</span>
+          <h3>Pills Buddy: Medicine-Dispensing Robot</h3>
+          <p>An elderly-care robot that delivers medicine to the right person. It uses computer vision to find
+            the patient it is meant to serve, then dispenses their pills through a custom mechanism.</p>
+          <ul>
+            <li><strong>Perception:</strong> OpenCV pipeline that detects and identifies the target patient</li>
+            <li><strong>Mechanism:</strong> pill-dispensing mechanism designed in CAD and built for the robot</li>
+          </ul>
+          <div class="tags"><span>OpenCV</span><span>CAD</span><span>Mechanism design</span></div>
+          <p><a class="card-link" href="https://www.youtube.com/watch?v=kDwJEyjnTAw" target="_blank" rel="noopener">Watch on YouTube →</a></p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-media reel">
+          <iframe src="https://www.instagram.com/reel/CqLybONjRWI/embed" title="Smog Dog pollution-tracking robot video"
+            loading="lazy" scrolling="no" allowtransparency="true"></iframe>
+        </div>
+        <div class="feature-text">
+          <span class="date award-label">🏆 Award winner, MakeMIT · Spring 2023 · Endorsed by Viam Robotics</span>
+          <h3>Smog Dog: Pollution-Tracking Robot</h3>
+          <p>A mobile robot that detects polluters. It maps its surroundings and fuses readings from several sensors,
+            including a wind sensor I built, to track where pollution is coming from.</p>
+          <ul>
+            <li><strong>Localization &amp; mapping:</strong> SLAM running on a Raspberry Pi through the Viam robotics API</li>
+            <li><strong>Sensor fusion:</strong> designed the algorithms that combine the robot's sensor readings</li>
+            <li><strong>Custom sensing:</strong> reverse-engineered a PC fan into a low-cost wind sensor</li>
+            <li><strong>Tracking:</strong> source-tracking logic in Python, with readings stored in MongoDB</li>
+          </ul>
+          <div class="tags"><span>SLAM</span><span>Sensor fusion</span><span>Raspberry Pi</span><span>Viam</span><span>MongoDB</span></div>
+          <p><a class="card-link" href="https://www.instagram.com/reel/CqLybONjRWI/" target="_blank" rel="noopener">Watch on Instagram →</a></p>
+        </div>
+      </article>
     </section>
 
     <section id="experience" class="wrap">
@@ -57,13 +104,21 @@
         </div>
         <p class="org">Johnson &amp; Johnson MedTech · Cornelia, GA</p>
         <ul>
-          <li>Built a prototype X-ray computer vision system that measures surgical needles with error smaller than the
-            width of a human hair, projected to save over $2.57M a year. The pipeline combines edge detection,
-            PCA-based noise removal, orientation estimation and a custom thickness-measurement algorithm.</li>
-          <li>Piloted an acoustic anomaly-detection system for predictive maintenance to increase machine uptime.
-            Built the signal-processing pipeline (spectrograms, filtering), used computer vision to locate key landmarks
-            and parts, streamed data from an ESP32 prototype, and created a GUI dashboard for monitoring machines.</li>
+          <li><strong>X-ray needle metrology:</strong> built a prototype computer vision system that measures surgical needles
+            from X-ray images with error smaller than the width of a human hair, projected to save over $2.57M a year.</li>
+          <li><strong>Acoustic predictive maintenance:</strong> piloted a sound-based anomaly-detection system that flags
+            machine problems early to increase uptime.</li>
         </ul>
+        <details class="tech">
+          <summary>Technical details</summary>
+          <ul>
+            <li><strong>Metrology pipeline:</strong> edge detection to find the needle outline, PCA to remove noise,
+              orientation estimation to align each needle, and a custom algorithm to measure thickness along its length.</li>
+            <li><strong>Anomaly detection:</strong> converted machine audio into spectrograms, filtered it, and used computer
+              vision on the spectrograms to locate key landmarks and detect parts.</li>
+            <li><strong>System:</strong> ESP32 hardware prototype streaming data packets to a GUI dashboard for monitoring machines.</li>
+          </ul>
+        </details>
       </article>
       <article class="item">
         <div class="item-head">
@@ -73,7 +128,7 @@
         <p class="org">Georgia Institute of Technology</p>
         <ul>
           <li>Led lab sessions and ran practical exams on finite state machines, digital logic design and oscilloscope use.</li>
-          <li>Mentored students as they built working computers on FPGAs that run programs written in a custom assembly language.</li>
+          <li>Mentored students as they built working computers on FPGAs that run programs in a custom assembly language.</li>
         </ul>
       </article>
     </section>
@@ -82,34 +137,62 @@
       <h2>Research</h2>
       <div class="grid">
         <article class="card">
+          <span class="date">Fall 2023 – Spring 2024</span>
+          <h3>IVALab: Closed-Loop SLAM &amp; Navigation Benchmarking</h3>
+          <p class="org">ECE Opportunity Research Scholar · PI: Dr. Patricio Vela · Georgia Tech</p>
+          <p>Robots are usually tested for localization (SLAM) and navigation separately, which hides problems that only appear
+            when the two run together. I built the low-cost motion-capture system that made it possible to test them together on a
+            real robot, and <strong>co-authored the resulting IEEE ORSS 2024 paper</strong>.</p>
+          <details class="tech">
+            <summary>Technical details</summary>
+            <ul>
+              <li><strong>Motion capture:</strong> two ceiling-mounted monocular cameras track a red marker on a TurtleBot2 by
+                color filtering and center-of-mass tracking, which outperformed a Shi-Tomasi + Lucas-Kanade optical-flow tracker we also tested.</li>
+              <li><strong>Calibration:</strong> camera homographies computed from four AprilTags (two visible to both cameras)
+                convert pixel positions into real-world coordinates.</li>
+              <li><strong>Experiments:</strong> 9 SLAM × navigation combinations (SLAM Toolbox, DSOL, GF-GG ORB-SLAM2 × TEB, DWA, GPF),
+                each run three times in an office with obstacles.</li>
+              <li><strong>Evaluation:</strong> trajectories smoothed and outlier-filtered, aligned in SE(3) with EVO, then scored on
+                absolute pose error, failure rate, completion time and a new relative-uncertainty metric.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>ROS</span><span>SLAM</span><span>OpenCV</span><span>AprilTag</span><span>TurtleBot2</span></div>
+          <p><a class="card-link" href="https://doi.org/10.1109/ORSS62274.2024.10697954" target="_blank" rel="noopener">Read the paper →</a></p>
+        </article>
+        <article class="card">
           <span class="date">Fall 2025</span>
           <h3>Medical Imaging &amp; Bioinformatics Lab</h3>
-          <p class="org">Undergrad Research Assistant · Georgia Tech</p>
-          <p>Developed a CLIP-based multimodal large language model that interprets CT scans and uses zero-shot
-            segmentation to explain its findings. Our team's paper was selected as a <strong>finalist in the IEEE EMBS BHI competition</strong>.</p>
+          <p class="org">Undergraduate Research Assistant · Georgia Tech</p>
+          <p>Developed a multimodal large language model that reads CT scans and explains its findings by highlighting the
+            relevant regions. Our team's paper was a <strong>finalist in the IEEE EMBS BHI competition</strong>.</p>
+          <ul>
+            <li>Built on CLIP to connect CT images with text</li>
+            <li>Zero-shot segmentation shows which regions drove each answer, for explainability</li>
+          </ul>
+          <div class="tags"><span>CLIP</span><span>Multimodal LLM</span><span>Zero-shot segmentation</span></div>
         </article>
         <article class="card">
           <span class="date">Fall 2024</span>
           <h3>RoboMed Lab</h3>
-          <p class="org">Undergrad Research Assistant · Georgia Tech</p>
-          <p>Worked on PID control of continuum robots for neurosurgery. Developed a hybrid random forest and SAM2
-            segmentation method in MATLAB and Python to track the robot's end tool in images.</p>
-        </article>
-        <article class="card">
-          <span class="date">Fall 2023 – Spring 2024</span>
-          <h3>IVALab</h3>
-          <p class="org">ECE Opportunity Research Scholar · Georgia Tech</p>
-          <p>Built a low-cost, OpenCV-based motion-capture tracker that estimates robot pose in real time, replacing expensive
-            commercial motion-capture systems and letting navigation experiments run automatically. <strong>Co-authored</strong>
-            an IEEE ORSS 2024 paper on a closed-loop benchmarking framework that tests full SLAM + navigation stacks on a TurtleBot2.</p>
-          <p><a class="card-link" href="https://doi.org/10.1109/ORSS62274.2024.10697954" target="_blank" rel="noopener">Read the paper on IEEE Xplore →</a></p>
+          <p class="org">Undergraduate Research Assistant · Georgia Tech</p>
+          <p>Worked on control and vision for continuum robots used in neurosurgery, which bend smoothly instead of moving at joints.</p>
+          <ul>
+            <li>PID control of the continuum robot</li>
+            <li>Hybrid random forest + SAM2 method, in MATLAB and Python, that segments the robot's end tool in images</li>
+          </ul>
+          <div class="tags"><span>PID control</span><span>SAM2</span><span>Random forest</span><span>MATLAB</span></div>
         </article>
         <article class="card">
           <span class="date">Spring 2024</span>
-          <h3>M.A.R.S. VIP (NASA, Delaware, GTRI)</h3>
-          <p class="org">Robotics Team Lead</p>
-          <p>Led the robotics sub-team in proposing and prototyping a bio-inspired jumping robot for planetary exploration.
-            3D-printed the prototype, quantified the advantages of jumping under low gravity and a thin atmosphere, and computed optimal jump trajectories.</p>
+          <h3>M.A.R.S. VIP: Jumping Robot for Exploration</h3>
+          <p class="org">Robotics Team Lead · with NASA, University of Delaware and GTRI</p>
+          <p>Led the robotics sub-team in proposing and prototyping a bio-inspired jumping robot for planetary exploration.</p>
+          <ul>
+            <li>3D-printed the prototype</li>
+            <li>Quantified how low gravity and a thin atmosphere make jumping more efficient than on Earth</li>
+            <li>Computed optimal jump trajectories</li>
+          </ul>
+          <div class="tags"><span>Bio-inspired design</span><span>Trajectory optimization</span><span>3D printing</span></div>
         </article>
       </div>
     </section>
@@ -120,9 +203,8 @@
         <p class="pub-title"><a href="https://doi.org/10.1109/ORSS62274.2024.10697954" target="_blank" rel="noopener">Low-Cost Real-World Benchmark Framework for Closed-Loop Robot Navigation Systems with SLAM</a></p>
         <p class="pub-authors">Carlton Cort, <strong>Aditya Dalal</strong>, James De Ocampo, Yanwei Du, Shiyu Feng, Patricio A. Vela</p>
         <p class="pub-venue"><em>2024 IEEE Opportunity Research Scholars Symposium (ORSS)</em> · DOI: 10.1109/ORSS62274.2024.10697954</p>
-        <p class="pub-summary">SLAM and navigation are usually benchmarked separately, which hides problems that only appear when they run together,
-          such as their combined latency. This paper presents an affordable framework that benchmarks complete SLAM + navigation stacks,
-          closed-loop on a real robot, using frugal vision-based motion capture for ground truth, along with new metrics for closed-loop performance.</p>
+        <p class="pub-summary">An affordable framework for benchmarking complete SLAM + navigation stacks closed-loop on a real robot.
+          A vision-based motion-capture system provides ground truth, and new metrics characterize how the combined system behaves.</p>
       </article>
     </section>
 
@@ -132,80 +214,67 @@
         <article class="card">
           <span class="date">Fall 2026</span>
           <h3>Dynamic &amp; Static Block Stacking</h3>
-          <p class="org">Franka Emika Panda · 7-DoF manipulation</p>
-          <p>Programmed a Franka Emika Panda arm to pick up and stack cubes and cuboids, both still blocks on a table and moving blocks on a rotating turntable, in simulation and on the real robot.</p>
-          <ul>
-            <li>Fast inverse kinematics that combines optimization-based and numerical solvers with a solution cache</li>
-            <li>Collision-free motion planning with RRT*</li>
-            <li>Perception with AprilTag detection, camera calibration, block shape detection and target selection</li>
-          </ul>
-          <div class="tags"><span>IK</span><span>RRT*</span><span>AprilTag</span><span>ROS</span></div>
+          <p class="org">Franka Emika Panda · 7-DoF manipulation · UPenn</p>
+          <p>Programmed a Franka Emika Panda arm to pick up and stack cubes and cuboids, both still blocks on a table and moving
+            blocks on a rotating turntable, in simulation and on the real robot.</p>
+          <details class="tech">
+            <summary>Technical details</summary>
+            <ul>
+              <li><strong>Inverse kinematics:</strong> combines an optimization-based solver with a numerical solver, and caches
+                solutions so they come back quickly.</li>
+              <li><strong>Motion planning:</strong> RRT* for collision-free paths around obstacles.</li>
+              <li><strong>Perception:</strong> AprilTag detection with camera calibration, payload shape detection and target identification.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>Inverse kinematics</span><span>RRT*</span><span>AprilTag</span><span>ROS</span></div>
         </article>
         <article class="card">
-          <a class="card-media" href="demo/human-motion.html" aria-label="Open the interactive 3D demo">
-            <img src="assets/human-motion.jpg" alt="Textured 3D human mesh reconstructed from a 2D video frame" loading="lazy">
-            <span class="media-badge">▶ Interactive 3D demo</span>
-          </a>
           <span class="date">2026</span>
           <h3>4D Human Motion from 2D</h3>
           <p class="org">Computer vision · 3D reconstruction</p>
-          <p>Reconstructs textured 3D human models from single 2D images.</p>
-          <ul>
-            <li>Pipeline that combines YOLO person detection, ECON reconstruction and a custom texture-coloring algorithm</li>
-            <li>Runs in under 15 GB of GPU memory while staying within ±10% of SAM-3D on target metrics</li>
-            <li>Designed CLIP-based metrics that score shape consistency and semantic similarity to the input image</li>
-          </ul>
-          <p><a class="card-link" href="demo/human-motion.html">Explore the 3D reconstruction →</a></p>
-          <div class="tags"><span>YOLO</span><span>ECON</span><span>CLIP</span><span>PyTorch</span></div>
+          <p>Turns ordinary 2D video into a moving, textured 3D human, frame by frame, on a modest GPU budget.</p>
+          <details class="tech">
+            <summary>Technical details</summary>
+            <ul>
+              <li><strong>Pipeline:</strong> YOLO detects the person, ECON reconstructs the 3D body, and a custom algorithm colors the mesh from the image.</li>
+              <li><strong>Efficiency:</strong> runs in under 15 GB of GPU memory while staying within ±10% of SAM-3D on target metrics.</li>
+              <li><strong>Evaluation:</strong> designed CLIP-based metrics for shape consistency across frames and semantic similarity to the input.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>YOLO</span><span>ECON</span><span>CLIP</span><span>3D reconstruction</span></div>
+          <p><a class="card-link" href="demo/human-motion.html">Try the interactive 3D demo →</a></p>
         </article>
         <article class="card">
           <span class="date">Fall 2024 – present</span>
           <h3>Autodoc Surgical Robot</h3>
           <p class="org">GT CREATE-X Idea to Prototype · Dassault SolidWorks for Startups</p>
-          <p>A low-cost surgical robot developed through Georgia Tech's CREATE-X startup program.</p>
+          <p>A low-cost surgical robot I lead as a startup project, with a faculty advisor. The first working prototype cost under $500.</p>
           <ul>
-            <li>Designed the manipulator and integrated a vision-language model with reinforcement learning to understand the surgical scene and carry out simplified tasks</li>
-            <li>Built the first working prototype for under $500</li>
-            <li>Lead the team in collaboration with a faculty advisor</li>
+            <li><strong>Hardware:</strong> designed the surgical manipulator</li>
+            <li><strong>Intelligence:</strong> a vision-language model interprets the surgical scene, and reinforcement learning handles simplified tasks</li>
           </ul>
-          <div class="tags"><span>VLM</span><span>RL</span><span>CAD</span><span>Startup</span></div>
+          <div class="tags"><span>CAD</span><span>VLM</span><span>Reinforcement learning</span><span>Startup</span></div>
         </article>
-        <article class="card award">
-          <span class="date">Spring 2023 · 🏆 MakeMIT winner</span>
-          <h3>Smog Dog: Pollution-Tracking Robot</h3>
-          <p class="org">Endorsed by Viam Robotics</p>
-          <p>A mobile robot that tracks down sources of air pollution.</p>
-          <ul>
-            <li>Implemented SLAM and sensor-fusion algorithms on a Raspberry Pi using the Viam API</li>
-            <li>Reverse-engineered a PC fan into a low-cost wind sensor</li>
-            <li>Built the pollution-source tracking pipeline in Python with MongoDB</li>
-          </ul>
-          <p><a class="card-link" href="https://www.instagram.com/reel/CqLybONjRWI/" target="_blank" rel="noopener">Watch the video on Instagram →</a></p>
-          <div class="tags"><span>SLAM</span><span>Sensor fusion</span><span>Raspberry Pi</span></div>
-        </article>
-        <article class="card award">
-          <span class="date">Spring 2023 · 🏆 GT IEEE RoboTech winner</span>
-          <h3>Pills Buddy: Medicine-Dispensing Robot</h3>
-          <p class="org">Elderly care robotics</p>
-          <p>A medication-dispensing robot designed to support elderly care.</p>
-          <ul>
-            <li>Designed the pill-dispensing mechanism in CAD</li>
-            <li>Wrote an OpenCV algorithm that finds and identifies the right patient</li>
-          </ul>
-          <div class="tags"><span>OpenCV</span><span>CAD</span></div>
-        </article>
-        <article class="card award">
-          <span class="date">Fall 2024 · 🏆 ECE 3011 Best Project</span>
+        <article class="card">
+          <span class="date award-label">🏆 ECE 3011 Best Project · Fall 2024</span>
           <h3>Fractional Tunes: A Record Player for 5th Graders</h3>
           <p class="org">Georgia Tech Junior Design · Memory &amp; Recording Subsystem Lead</p>
           <p>A STEAM kit that teaches fractions and basic music theory. Children place colored wedges on a spinning wooden disk:
-            each color is a note and each wedge's width is its length, so fractions combine into rhythms in common time.</p>
-          <ul>
-            <li>A color sensor reads the wedges as the disk turns and an ESP32 plays the matching notes through a speaker</li>
-            <li>Led the memory and recording subsystem, which saves each song as a WAV file children can keep and share</li>
-            <li>Team of four, covering a custom PCB, a geared motor drive, an LCD display and a wooden enclosure</li>
-          </ul>
-          <div class="tags"><span>ESP32</span><span>Audio</span><span>Color sensing</span><span>PCB</span></div>
+            each color is a note and each wedge's width is its length, so fractions add up to rhythms in common time.
+            I designed and built the system that records songs.</p>
+          <details class="tech">
+            <summary>Technical details</summary>
+            <ul>
+              <li><strong>System:</strong> an ESP32 reads 8 wedge colors with a color sensor as a geared motor spins the disk,
+                and plays matching notes through a speaker.</li>
+              <li><strong>My subsystem:</strong> a single start/stop button records the notes played, and the song is saved as a WAV file on a
+                microSD card over SPI.</li>
+              <li><strong>File naming:</strong> scans the card and saves each song under the lowest free number (Song1, Song2…),
+                so names survive power cycles without a keyboard.</li>
+              <li><strong>Hardware:</strong> designed the memory subsystem PCB and wired the protoboard.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>ESP32</span><span>SPI</span><span>microSD</span><span>WAV audio</span><span>PCB design</span></div>
           <p><a class="card-link" href="https://c14750.wpmucdn.com/1694/files/2025/01/fall2024_team_B04.pdf" target="_blank" rel="noopener">Read the final report (PDF) →</a></p>
         </article>
       </div>
@@ -220,7 +289,7 @@
         </div>
         <p class="org">Philadelphia, PA</p>
         <ul>
-          <li><strong>Coursework:</strong> Computer Vision &amp; Computational Photography, Intro to Robotics (7-DoF manipulator), Machine Learning</li>
+          <li><strong>Coursework:</strong> Computer Vision &amp; Computational Photography, Introduction to Robotics (7-DoF manipulator), Machine Learning</li>
           <li><strong>Advisors:</strong> Dr. Cynthia Sung (soft robotics), Dr. Michelle Johnson (rehabilitation robotics, medical technology)</li>
         </ul>
       </article>
@@ -231,27 +300,30 @@
         </div>
         <p class="org">Atlanta, GA · GPA 3.64 · Highest Honors</p>
         <ul>
-          <li><strong>Threads:</strong> Robotics &amp; Automation; Signal Processing &amp; ML</li>
-          <li><strong>Minors:</strong> Applications of ML; Collaborative Social Innovation</li>
+          <li><strong>Threads:</strong> Robotics &amp; Automation; Signal Processing &amp; Machine Learning</li>
+          <li><strong>Minors:</strong> Applications of Machine Learning; Collaborative Social Innovation</li>
           <li><strong>Honors:</strong> Dean's List (2022–2026), Faculty Honors</li>
         </ul>
       </article>
 
       <h3 class="sub">Awards</h3>
       <ul class="awards">
-        <li><strong>ECE 3011 Best Project Award</strong>: <a href="https://c14750.wpmucdn.com/1694/files/2025/01/fall2024_team_B04.pdf" target="_blank" rel="noopener"><em>Fractional Tunes</em></a>, a record player that teaches fractions and music to 5th graders <span class="date">Fall 2024</span></li>
+        <li><strong>ECE 3011 Best Project Award</strong>: <em>Fractional Tunes</em>, a record player that teaches fractions and music to 5th graders <span class="date">Fall 2024</span></li>
+        <li><strong>MakeMIT Award</strong>: <em>Smog Dog</em>, a pollution-tracking robot, endorsed by Viam Robotics <span class="date">Spring 2023</span></li>
+        <li><strong>GT IEEE RoboTech Award</strong>: <em>Pills Buddy</em>, a medicine-dispensing robot for elderly care <span class="date">Spring 2023</span></li>
         <li><strong>SCUDEM Merit Award</strong> (Student Challenge Using Differential Equations Modeling): modeling anti-predator phenotypes <span class="date">Fall 2022</span></li>
-        <li><strong>MakeMIT</strong> award winner (Smog Dog) and <strong>GT IEEE RoboTech</strong> award winner (Pills Buddy) <span class="date">Spring 2023</span></li>
       </ul>
     </section>
 
     <section id="skills" class="wrap">
       <h2>Skills</h2>
       <div class="skills">
-        <div><h4>Robotics</h4><p>ROS 2, SLAM, MuJoCo, Isaac Sim, Gazebo, RViz, rapid prototyping (CAD, laser cutting, PCB fabrication)</p></div>
-        <div><h4>Software</h4><p>Python (PyTorch, TensorFlow, OpenCV, Pandas), C, C++, Java, MATLAB</p></div>
-        <div><h4>Hardware</h4><p>Digital design, VHDL, Verilog, MIPS, embedded systems (Raspberry Pi, Jetson, STM32, ESP32)</p></div>
-        <div><h4>Leadership</h4><p>Led teams on Autodoc and M.A.R.S.; taught digital design as a TA; take ownership and keep learning</p></div>
+        <div><h4>Robotics</h4><p>ROS 2, SLAM, motion planning (RRT*), inverse kinematics, MuJoCo, Isaac Sim, Gazebo, RViz</p></div>
+        <div><h4>Computer vision &amp; ML</h4><p>OpenCV, PyTorch, TensorFlow, YOLO, CLIP, SAM2, AprilTag calibration, homography</p></div>
+        <div><h4>Software</h4><p>Python, C, C++, Java, MATLAB, Pandas, MongoDB</p></div>
+        <div><h4>Hardware &amp; embedded</h4><p>Digital design, VHDL, Verilog, MIPS, FPGAs; Raspberry Pi, Jetson, STM32, ESP32; SPI</p></div>
+        <div><h4>Prototyping</h4><p>CAD, 3D printing, laser cutting, PCB design and fabrication</p></div>
+        <div><h4>Leadership</h4><p>Led the Autodoc and M.A.R.S. robotics teams; taught digital design as a TA; take ownership and keep learning</p></div>
       </div>
     </section>
   </main>
