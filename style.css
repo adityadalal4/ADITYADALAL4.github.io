@@ -147,3 +147,8 @@ details.tech ul { margin: 0; padding: 0 16px 12px 32px; font-size: 15px; }
   .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; }
   .feature-media.reel { width: 100%; max-width: 360px; margin: 0 auto; }
 }
+
+/* Full-width featured project card */
+.card.wide { grid-column: 1 / -1; }
+.card.wide > p, .card.wide .results { max-width: 860px; }
+.results { padding-left: 20px; }

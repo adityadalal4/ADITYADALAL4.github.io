@@ -211,22 +211,38 @@
     <section id="projects" class="wrap">
       <h2>Projects</h2>
       <div class="grid">
-        <article class="card">
-          <span class="date">Fall 2026</span>
-          <h3>Dynamic &amp; Static Block Stacking</h3>
-          <p class="org">Franka Emika Panda · 7-DoF manipulation · UPenn</p>
-          <p>Programmed a Franka Emika Panda arm to pick up and stack cubes and cuboids, both still blocks on a table and moving
-            blocks on a rotating turntable, in simulation and on the real robot.</p>
+        <article class="card wide">
+          <span class="date">Fall 2026 · 4th place, class competition</span>
+          <h3>Autonomous Block Stacking with a Franka Panda</h3>
+          <p class="org">MEAM 5200 Introduction to Robotics · UPenn · Team of 4</p>
+          <p>A fully autonomous 7-DoF arm that competes head-to-head: in a 180-second match it picks up still blocks from a platform and
+            catches moving blocks from a shared rotating turntable, then stacks them into towers for points. The same Python pipeline
+            runs unchanged in Gazebo simulation and on the real robot. Every block goes through one loop: <strong>look</strong> with the
+            wrist camera, <strong>plan</strong> with cached IK and collision checking, <strong>move</strong>, and <strong>verify</strong>
+            with the camera before stacking on it.</p>
+          <ul class="results">
+            <li><strong>Simulation:</strong> built the full four-block tower with the rectangle stood upright, and caught turntable blocks for a second tower (~31 s per catch)</li>
+            <li><strong>Real robot:</strong> 32–37 s pick-and-place cycles with stacked cubes within 0.5 mm of target; finished 4th overall after 8 matches</li>
+          </ul>
           <details class="tech">
             <summary>Technical details</summary>
             <ul>
-              <li><strong>Inverse kinematics:</strong> combines an optimization-based solver with a numerical solver, and caches
-                solutions so they come back quickly.</li>
-              <li><strong>Motion planning:</strong> RRT* for collision-free paths around obstacles.</li>
-              <li><strong>Perception:</strong> AprilTag detection with camera calibration, payload shape detection and target identification.</li>
+              <li><strong>Perception:</strong> AprilTag poses are moved into the robot's frame using forward kinematics and calibrated camera
+                extrinsics. Each look averages 10 frames: tilted readings and outliers are rejected, height snaps to the nearest stacking level,
+                and yaw uses a symmetric circular mean so readings of +44° and −44° on a cube don't average to 0°.</li>
+              <li><strong>Inverse kinematics:</strong> a Jacobian pseudo-inverse solver that uses the arm's spare degree of freedom to keep joints
+                near the middle of their range, compiled with Numba. An offline cache of solutions (a 2 cm grid over every work area, 8 gripper
+                angles) seeds the solver, so it converges quickly during a match.</li>
+              <li><strong>Collision checking &amp; planning:</strong> the arm is modeled as 61 spheres kept 10 mm from every obstacle; one check takes
+                about 0.27 ms. The planner tries a direct move, then lifting, then going via home, with RRT as a last resort.</li>
+              <li><strong>Catching moving blocks:</strong> watches the turntable for 3 s, fits one shared angular velocity to all blocks by least squares,
+                predicts where each will be, then waits above its path and descends to where the block will be 4.13 s later.</li>
+              <li><strong>Strategy &amp; verification:</strong> collects still blocks first, then moving ones, and only starts a job that can finish in the
+                time left. It builds two separate towers so one collapse can't ruin both. Each block is placed on the measured top and angle of the block below
+                it, which fixed a 15 mm slip and a 45° layer mismatch.</li>
             </ul>
           </details>
-          <div class="tags"><span>Inverse kinematics</span><span>RRT*</span><span>AprilTag</span><span>ROS</span></div>
+          <div class="tags"><span>Python</span><span>ROS</span><span>Gazebo</span><span>Inverse kinematics</span><span>RRT</span><span>AprilTag</span><span>Trajectory prediction</span><span>Numba</span></div>
         </article>
         <article class="card">
           <span class="date">2026</span>
@@ -320,7 +336,7 @@
       <div class="skills">
         <div><h4>Robotics</h4><p>ROS 2, SLAM, motion planning (RRT*), inverse kinematics, MuJoCo, Isaac Sim, Gazebo, RViz</p></div>
         <div><h4>Computer vision &amp; ML</h4><p>OpenCV, PyTorch, TensorFlow, YOLO, CLIP, SAM2, AprilTag calibration, homography</p></div>
-        <div><h4>Software</h4><p>Python, C, C++, Java, MATLAB, Pandas, MongoDB</p></div>
+        <div><h4>Software</h4><p>Python (NumPy, Numba, Pandas), C, C++, Java, MATLAB, MongoDB</p></div>
         <div><h4>Hardware &amp; embedded</h4><p>Digital design, VHDL, Verilog, MIPS, FPGAs; Raspberry Pi, Jetson, STM32, ESP32; SPI</p></div>
         <div><h4>Prototyping</h4><p>CAD, 3D printing, laser cutting, PCB design and fabrication</p></div>
         <div><h4>Leadership</h4><p>Led the Autodoc and M.A.R.S. robotics teams; taught digital design as a TA; take ownership and keep learning</p></div>
