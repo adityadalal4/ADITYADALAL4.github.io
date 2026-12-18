@@ -25,6 +25,8 @@
 
     <main id="top">
     <section class="hero wrap">
+      <div class="hero-top">
+      <div class="hero-text">
       <p class="eyebrow"> Physical Intelligence · SLAM + Computer Vision · Medtech</p>
       <h2>About Me</h2>
       <p class="lede">
@@ -41,6 +43,11 @@
         <a class="btn" href="mailto:you@example.com">Email</a>
         <a class="btn" href="resume.pdf" target="_blank">Resume (PDF)</a>
         -->
+      </div>
+      </div>
+      <figure class="portrait" data-svg="media/portrait.svg" title="My face, drawn by 800 spinning circles (Fourier epicycles)">
+        <noscript><img src="media/portrait.svg" alt="Line drawing of Aditya Dalal"></noscript>
+      </figure>
       </div>
       <ul class="stats">
         <li><span>&gt;$2.57M</span>projected annual savings from my X-ray needle-inspection prototype</li>
@@ -373,5 +380,11 @@
   <footer class="wrap">
     <p>© 2026 Aditya Dalal · <a href="https://github.com/adityadalal4">github.com/adityadalal4</a></p>
   </footer>
+  <script>
+    // Inline the line-art portrait so it takes the accent color and can animate its drawing.
+    document.querySelectorAll('.portrait[data-svg]').forEach(async (el) => {
+      try { el.innerHTML = await (await fetch(el.dataset.svg)).text(); } catch (e) {}
+    });
+  </script>
 </body>
 </html>
